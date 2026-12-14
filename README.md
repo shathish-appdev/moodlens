@@ -2,9 +2,18 @@
 
 Live facial emotion recognition for iPhone. Uses your camera and on-device AI to estimate mood in real time — nothing is uploaded.
 
+**Live app:** https://shathish-appdev.github.io/moodlens/
+
 ## Emotions detected
 
 Happy · Sad · Angry · Fearful · Disgusted · Surprised · Neutral
+
+## Use on iPhone
+
+1. Open the live URL in **Safari**
+2. Tap **Start camera** and allow camera access
+3. Point at a face — MoodLens shows the mood + confidence meters
+4. Optional: Share → **Add to Home Screen** for an app-like icon
 
 ## Local development
 
@@ -13,17 +22,11 @@ npm install
 npm run dev
 ```
 
-Open the local URL on your iPhone (same Wi‑Fi) over HTTPS or `localhost` for camera access. Safari requires a secure context for `getUserMedia`.
+Safari needs a secure context (`https` or `localhost`) for the camera.
 
-## Deploy
+## Redeploy
 
 ```bash
-npm run build
-npx vercel --prod
+GITHUB_PAGES=true npm run build
+npx gh-pages -d dist
 ```
-
-## Add to iPhone Home Screen
-
-1. Open the deployed URL in Safari
-2. Tap Share → **Add to Home Screen**
-3. Launch MoodLens like a native app
